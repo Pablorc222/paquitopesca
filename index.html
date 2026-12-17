@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paquito Pesca · Francisco Javier Martínez · Pescador profesional del Estrecho</title>
+<meta name="description" content="Francisco Javier Martínez, Paquito Pesca. Pescador profesional especializado en spinning de embarcación y jigging en el Estrecho de Gibraltar. JYG Pro Fishing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root{
+    --bg:#060D17; --card:#0F1B2D; --card2:#13233A; --line:rgba(255,255,255,.08);
+    --txt:#FFFFFF; --muted:#9FB0C6; --cyan:#00C2FF; --lime:#A3E635; --gold:#E9C46A;
+    --radius:18px; --max:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3,.oswald{font-family:Oswald,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;line-height:1.05}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+  .eyebrow.lime{color:var(--lime)}
+  section{padding:110px 0;position:relative}
+  .sec-title{font-size:clamp(2.2rem,5vw,3.6rem);margin:14px 0 18px}
+  .sec-lead{color:var(--muted);max-width:640px;font-size:1.05rem}
+
+  /* Foto: pon la imagen en la carpeta img/ con el nombre indicado; si no existe, se ve el degradado */
+  .ph{background-size:cover;background-position:center;position:relative;overflow:hidden}
+  .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,13,23,.85));pointer-events:none}
+
+  /* NAV */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+  .nav.scrolled{background:rgba(6,13,23,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:Oswald;font-weight:700;font-size:1.35rem;letter-spacing:.06em}
+  .logo svg{width:30px;height:30px}
+  .logo span b{color:var(--lime);font-weight:700}
+  .links{display:flex;gap:30px;font-size:.9rem;font-weight:500;color:var(--muted)}
+  .links a:hover{color:var(--txt)}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:.92rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;font-family:Inter}
+  .btn svg{width:18px;height:18px}
+  .btn-lime{background:var(--lime);color:#071006}
+  .btn-lime:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(163,230,53,.35)}
+  .btn-cyan{background:var(--cyan);color:#021018}
+  .btn-cyan:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,194,255,.35)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.25);color:var(--txt);background:rgba(255,255,255,.04)}
+  .btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+  .burger{display:none;background:none;border:0;color:var(--txt);cursor:pointer}
+  .mobile-menu{display:none}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:flex-end;padding:140px 0 90px;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background-image:url(img/hero.jpg),radial-gradient(ellipse at 70% 20%,#12406b 0%,transparent 55%),linear-gradient(180deg,#0a2a4a 0%,#06182b 55%,#060D17 100%);background-size:cover;background-position:center;transform:scale(1.06);animation:slowzoom 18s ease-out forwards}
+  @keyframes slowzoom{to{transform:scale(1)}}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,13,23,.92) 0%,rgba(6,13,23,.55) 55%,rgba(6,13,23,.25) 100%),linear-gradient(0deg,#060D17 0%,transparent 40%)}
+  .waves{position:absolute;left:0;right:0;bottom:0;height:120px;opacity:.5}
+  .hero .wrap{position:relative;z-index:2;width:100%}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:rgba(233,196,106,.1);border:1px solid rgba(233,196,106,.45);color:var(--gold);font-size:.85rem;font-weight:600;margin-bottom:26px}
+  .hero h1{font-size:clamp(2.8rem,8vw,6.2rem);max-width:900px}
+  .hero h1 em{font-style:normal;color:var(--lime)}
+  .hero p.sub{margin:24px 0 36px;max-width:620px;color:#C9D6E6;font-size:1.12rem}
+  .hero p.sub strong{color:var(--txt)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .scroll-hint{position:absolute;right:24px;bottom:40px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl}
+
+  /* STATS */
+  .stats{padding:0;margin-top:-40px;position:relative;z-index:5}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .stat{padding:30px 26px;display:flex;gap:16px;align-items:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(0,194,255,.1);color:var(--cyan);flex-shrink:0}
+  .stat:nth-child(even) .ic{background:rgba(163,230,53,.1);color:var(--lime)}
+  .stat b{display:block;font-family:Oswald;font-size:1.35rem;text-transform:uppercase;letter-spacing:.03em;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.85rem}
+
+  /* PREMIO */
+  .award{display:grid;grid-template-columns:1fr 1.1fr;gap:0;border-radius:24px;overflow:hidden;border:1px solid rgba(233,196,106,.35);background:linear-gradient(135deg,#0F1B2D 0%,#0b1626 100%);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  .award-photo{min-height:520px;background-image:url(img/premio.jpg),linear-gradient(160deg,#2a2210 0%,#0F1B2D 70%)}
+  .award-photo .ph-icon{position:absolute;inset:0;display:grid;place-items:center;color:rgba(233,196,106,.35);z-index:0}
+  .award-photo .ph-icon svg{width:110px;height:110px}
+  .award-body{padding:56px 52px;position:relative}
+  .award-body::before{content:"";position:absolute;top:0;left:52px;right:52px;height:3px;background:linear-gradient(90deg,var(--gold),var(--cyan));border-radius:0 0 3px 3px}
+  .award-body h2{font-size:clamp(2rem,4vw,3rem);margin:16px 0 8px}
+  .award-body h2 span{color:var(--gold)}
+  .award-meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px}
+  .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:.82rem;color:#C9D6E6}
+  .chip svg{width:15px;height:15px;color:var(--cyan)}
+  .award-body p{color:var(--muted);margin-bottom:14px}
+  .quote{margin-top:26px;padding:20px 22px;border-left:3px solid var(--gold);background:rgba(233,196,106,.06);border-radius:0 12px 12px 0;font-style:italic;color:#E7DDC4}
+
+  /* JYG */
+  .jyg{background:radial-gradient(ellipse at 15% 0%,rgba(163,230,53,.12),transparent 50%),#04090F;border-top:1px solid rgba(163,230,53,.15);border-bottom:1px solid rgba(163,230,53,.15);overflow:hidden}
+  .jyg-head{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:end;margin-bottom:56px}
+  .jyg h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+  .jyg h2 .l{color:var(--lime)}
+  .jyg h2 small{display:block;font-size:.42em;letter-spacing:.35em;color:var(--muted);margin-top:10px}
+  .jyg-facts{display:grid;gap:14px}
+  .fact{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:rgba(163,230,53,.05);border:1px solid rgba(163,230,53,.15)}
+  .fact svg{color:var(--lime);flex-shrink:0;margin-top:2px;width:20px;height:20px}
+  .fact b{display:block;font-size:.95rem}
+  .fact span{color:var(--muted);font-size:.87rem}
+  .products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .product{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+  .product:hover{transform:translateY(-6px);border-color:rgba(163,230,53,.5);box-shadow:0 20px 50px rgba(163,230,53,.12)}
+  .product .ph{aspect-ratio:4/3;background-color:#0b1a12}
+  .product .ph::after{background:linear-gradient(180deg,transparent 60%,rgba(15,27,45,.9))}
+  .product .lure{position:absolute;inset:0;display:grid;place-items:center;z-index:0}
+  .product .lure svg{width:70%;opacity:.9;transition:transform .4s}
+  .product:hover .lure svg{transform:translateX(6px) rotate(-3deg)}
+  .product-body{padding:20px}
+  .product h3{font-size:1.45rem;margin-bottom:6px}
+  .product p{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:rgba(163,230,53,.12);color:var(--lime)}
+  .tag.c{background:rgba(0,194,255,.12);color:var(--cyan)}
+  .jyg-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px;align-items:center;justify-content:space-between;padding:26px 30px;border-radius:var(--radius);background:linear-gradient(90deg,rgba(163,230,53,.12),rgba(163,230,53,.02));border:1px solid rgba(163,230,53,.25)}
+  .jyg-cta p{font-family:Oswald;font-size:1.4rem;text-transform:uppercase;letter-spacing:.04em}
+  .jyg-cta p span{color:var(--lime)}
+
+  /* CAPTURAS */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:16px;margin-top:50px}
+  .cap{border-radius:var(--radius);border:1px solid var(--line);cursor:pointer;transition:transform .35s}
+  .cap:hover{transform:scale(1.015)}
+  .cap.big{grid-column:span 2;grid-row:span 2}
+  .cap.wide{grid-column:span 2}
+  .cap .fish{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.08);z-index:0}
+  .cap .fish svg{width:45%;height:auto}
+  .cap-info{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .cap-info h3{font-size:1.5rem}
+  .cap.big .cap-info h3{font-size:2.2rem}
+  .cap-info span{font-size:.8rem;color:#C9D6E6}
+  .cap-info .tag{flex-shrink:0}
+
+  /* YOUTUBE */
+  .yt-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:50px;align-items:start}
+  .video{width:100%}
+  .video{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background-image:url(img/video.jpg),linear-gradient(135deg,#1a0b0b 0%,#0F1B2D 60%);background-size:cover;background-position:center;display:grid;place-items:center}
+  .video::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,13,23,.85),transparent 60%)}
+  .play{position:relative;z-index:2;width:86px;height:86px;border-radius:50%;background:#FF0033;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,0,51,.15);transition:transform .25s}
+  .video:hover .play{transform:scale(1.08)}
+  .play svg{width:34px;height:34px;color:#fff;margin-left:4px}
+  .video-cap{position:absolute;left:24px;bottom:20px;right:24px;z-index:2}
+  .video-cap h3{font-size:1.7rem}
+  .video-cap span{color:#C9D6E6;font-size:.88rem}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+  .side{display:grid;gap:16px}
+  .social{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+  .social:hover{transform:translateX(4px)}
+  .social .sic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+  .social .sic svg{width:22px;height:22px}
+  .social b{display:block}
+  .social span{color:var(--muted);font-size:.85rem}
+  .social .arr{margin-left:auto;color:var(--muted);width:18px;height:18px}
+  .s-yt .sic{background:rgba(255,0,51,.12);color:#FF3355}.s-yt:hover{border-color:rgba(255,0,51,.5)}
+  .s-ig .sic{background:rgba(225,48,108,.12);color:#F25A8F}.s-ig:hover{border-color:rgba(225,48,108,.5)}
+  .s-th .sic{background:rgba(255,255,255,.08);color:#fff}.s-th:hover{border-color:rgba(255,255,255,.4)}
+  .s-fb .sic{background:rgba(24,119,242,.14);color:#4D9BFF}.s-fb:hover{border-color:rgba(24,119,242,.5)}
+  .press{margin-top:28px;display:flex;align-items:center;gap:22px;padding:24px 28px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(90deg,rgba(0,194,255,.08),transparent)}
+  .press .ic{width:54px;height:54px;border-radius:14px;background:rgba(0,194,255,.12);color:var(--cyan);display:grid;place-items:center;flex-shrink:0}
+  .press b{font-family:Oswald;text-transform:uppercase;font-size:1.25rem;letter-spacing:.03em}
+  .press p{color:var(--muted);font-size:.92rem}
+
+  /* CONTACTO */
+  .contact{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:start}
+  .contact-list{display:grid;gap:14px;margin-top:30px}
+  .c-item{display:flex;gap:14px;align-items:center;color:#C9D6E6}
+  .c-item .ic{width:42px;height:42px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--lime)}
+  .c-item svg{width:19px;height:19px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:38px;display:grid;gap:16px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:7px;letter-spacing:.03em}
+  input,select,textarea{width:100%;padding:14px 16px;border-radius:12px;background:#0A1424;border:1px solid rgba(255,255,255,.1);color:var(--txt);font:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s}
+  textarea{min-height:130px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(0,194,255,.12)}
+  .form-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .form-note{font-size:.8rem;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.85rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.4);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:30px;height:30px;color:#fff}
+
+  /* animación al hacer scroll */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+  @media (max-width:1024px){
+    .links,.nav .btn-lime{display:none}
+    .burger{display:block}
+    .mobile-menu{position:fixed;inset:74px 0 auto 0;background:rgba(6,13,23,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:20px 24px 28px;flex-direction:column;gap:18px;z-index:49}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-size:1.05rem;color:#C9D6E6}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .award{grid-template-columns:1fr}
+    .award-photo{min-height:340px}
+    .jyg-head{grid-template-columns:1fr}
+    .products{grid-template-columns:repeat(2,1fr)}
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .yt-grid,.contact{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    section{padding:80px 0}
+    .stats-grid{grid-template-columns:1fr}
+    .stat{border-right:0;border-bottom:1px solid var(--line)}
+    .stat:last-child{border-bottom:0}
+    .award-body{padding:40px 26px}
+    .award-body::before{left:26px;right:26px}
+    .products{grid-template-columns:1fr}
+    .bento{grid-template-columns:1fr;grid-auto-rows:260px}
+    .cap.big,.cap.wide{grid-column:span 1;grid-row:span 1}
+    .row{grid-template-columns:1fr}
+    form{padding:26px}
+    .scroll-hint{display:none}
+    .press{flex-direction:column;align-items:flex-start}
+    .play{width:60px;height:60px;box-shadow:0 0 0 8px rgba(255,0,51,.15);margin-bottom:40px}
+    .play svg{width:26px;height:26px}
+    .video-cap{left:16px;bottom:12px}
+    .video-cap h3{font-size:1.15rem}
+    .video-cap span{font-size:.78rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="Paquito Pesca, inicio">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 3v14a7 7 0 1 1-14 0" stroke="#A3E635"/>
+        <path d="M5 17l-2.5-3M5 17l3.2-2" stroke="#A3E635"/>
+        <circle cx="19" cy="3" r="1.6" fill="#00C2FF" stroke="#00C2FF"/>
+        <path d="M22 26c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0" stroke="#00C2FF"/>
+      </svg>
+      <span>PAQUITO <b>PESCA</b></span>
+    </a>
+    <nav class="links" aria-label="Principal">
+      <a href="#premio">Reconocimientos</a>
+      <a href="#jyg">JYG Pro Fishing</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#youtube">YouTube y contenido</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#contacto" class="btn btn-lime"><i data-lucide="handshake"></i>Colaboraciones</a>
+    <button class="burger" id="burger" aria-label="Abrir menú"><i data-lucide="menu"></i></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#premio">Reconocimientos</a>
+  <a href="#jyg">JYG Pro Fishing</a>
+  <a href="#capturas">Capturas</a>
+  <a href="#youtube">YouTube y contenido</a>
+  <a href="#contacto">Contacto</a>
+  <a href="#contacto" class="btn btn-lime" style="justify-content:center"><i data-lucide="handshake"></i>Colaboraciones</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C 240 30 480 110 720 70 S 1200 30 1440 70 V120 H0Z" fill="rgba(0,194,255,.06)"/>
+    <path d="M0 90 C 300 60 520 120 760 90 S 1180 60 1440 90 V120 H0Z" fill="rgba(163,230,53,.05)"/>
+  </svg>
+  <div class="wrap">
+    <div class="badge reveal"><i data-lucide="trophy" style="width:16px;height:16px"></i>Premiado en la V Gala Nacional Río de la Vida 2026</div>
+    <h1 class="reveal d1">Dominando las aguas del <em>Mágico Estrecho</em></h1>
+    <p class="sub reveal d2"><strong>Francisco Javier Martínez</strong> · Pescador profesional especializado en spinning de embarcación y jigging. Referente de JYG Pro Fishing en Europa.</p>
+    <div class="hero-ctas reveal d3">
+      <a href="https://www.youtube.com/@paquitopesca" target="_blank" rel="noopener" class="btn btn-cyan"><i data-lucide="play-circle"></i>Ver canal de YouTube</a>
+      <a href="#jyg" class="btn btn-ghost"><i data-lucide="anchor"></i>Explorar equipo JYG</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll <i data-lucide="arrow-down" style="width:16px;height:16px"></i></div>
+</section>
+
+<!-- ============ CIFRAS ============ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="ic"><i data-lucide="waves"></i></div><div><b>Estrecho de Gibraltar</b><span>Su terreno de pesca</span></div></div>
+      <div class="stat"><div class="ic"><i data-lucide="fish"></i></div><div><b>Spinning y jigging</b><span>Desde embarcación</span></div></div>
+      <div class="stat"><div class="ic"><i data-lucide="globe"></i></div><div><b>ICAST 2025 · 2026</b><span>Orlando, Estados Unidos</span></div></div>
+      <div class="stat"><div class="ic"><i data-lucide="leaf"></i></div><div><b>Pesca responsable</b><span>Respeto por el mar</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREMIO ============ -->
+<section id="premio">
+  <div class="wrap">
+    <div class="award reveal">
+      <!-- FOTO: img/premio.jpg (Paquito recogiendo el trofeo en la gala) -->
+      <div class="award-photo ph">
+        <div class="ph-icon"><i data-lucide="award"></i></div>
+      </div>
+      <div class="award-body">
+        <span class="eyebrow" style="color:var(--gold)"><i data-lucide="sparkles" style="width:16px;height:16px"></i>Reconocimiento nacional</span>
+        <h2>Premio Río de la Vida <span>2026</span></h2>
+        <p style="color:#C9D6E6;font-weight:600">Categoría Multiespecies · V Gala Nacional</p>
+        <div class="award-meta">
+          <span class="chip"><i data-lucide="calendar"></i>Septiembre 2026</span>
+          <span class="chip"><i data-lucide="map-pin"></i>Arroyo de la Encomienda, Valladolid</span>
+          <span class="chip"><i data-lucide="star"></i>Patrocinio Shimano</span>
+        </div>
+        <p>En la quinta Gala Nacional Río de la Vida, Francisco Javier Martínez recibió el premio en la categoría Multiespecies, un reconocimiento a toda una trayectoria dedicada a la pesca deportiva en el Estrecho.</p>
+        <p>El galardón también reconoce su labor divulgando la pesca en redes y su defensa de una pesca responsable y sostenible.</p>
+        <div class="quote">Un premio que pone en el mapa la pesca deportiva del Estrecho de Gibraltar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JYG ============ -->
+<section class="jyg" id="jyg">
+  <div class="wrap">
+    <div class="jyg-head">
+      <div class="reveal">
+        <span class="eyebrow lime"><i data-lucide="zap" style="width:16px;height:16px"></i>Marca de confianza</span>
+        <h2 style="margin-top:14px">JYG <span class="l">Pro Fishing</span><small>Think Deeper</small></h2>
+        <p class="sec-lead" style="margin-top:20px">Paquito es una de las caras de JYG Pro Fishing en Europa. Prueba en el Estrecho los señuelos y el equipo de la marca y lo lleva a ferias internacionales como ICAST en Orlando.</p>
+      </div>
+      <div class="jyg-facts reveal d1">
+        <div class="fact"><i data-lucide="store"></i><div><b>Nueva sede en Algeciras</b><span>Calle Dorada 1, Local 10 · inaugurada el 15 de octubre</span></div></div>
+        <div class="fact"><i data-lucide="plane"></i><div><b>ICAST 2025 y 2026</b><span>Presentando las novedades de JYG en Orlando</span></div></div>
+        <div class="fact"><i data-lucide="target"></i><div><b>Probado en el Estrecho</b><span>Cada señuelo, testado en condiciones reales</span></div></div>
+      </div>
+    </div>
+
+    <div class="products">
+      <!-- Para usar fotos reales: pon img/glyde.jpg, img/jig.jpg, img/vinilo.jpg, img/canas.jpg -->
+      <article class="product reveal">
+        <div class="ph" style="background-image:url(img/glyde.jpg),linear-gradient(135deg,#132b14,#0b1a12)">
+          <div class="lure"><svg viewBox="0 0 200 70" fill="none"><path d="M10 35 C 40 8, 120 6, 160 30 L 190 18 L 182 35 L 190 52 L 160 40 C 120 64, 40 62, 10 35Z" fill="#E9F2DA"/><path d="M85 20 L 95 50" stroke="#A3E635" stroke-width="3"/><circle cx="32" cy="31" r="5" fill="#060D17"/><path d="M60 58 l-6 10 m6-10 l6 10" stroke="#9FB0C6" stroke-width="2.5" stroke-linecap="round"/><path d="M130 52 l-6 10 m6-10 l6 10" stroke="#9FB0C6" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="product-body">
+          <h3>Glyde</h3>
+          <p>El swimbait articulado de JYG, presentado en ICAST 2026.</p>
+          <div class="tags"><span class="tag">Swimbait</span><span class="tag c">Spinning</span></div>
+        </div>
+      </article>
+      <article class="product reveal d1">
+        <div class="ph" style="background-image:url(img/jig.jpg),linear-gradient(135deg,#1a2b10,#0b1a12)">
+          <div class="lure"><svg viewBox="0 0 200 70" fill="none"><path d="M14 35 C 50 22, 140 20, 176 33 C 140 48, 50 48, 14 35Z" fill="#A3E635"/><path d="M14 35 C 50 26, 140 25, 176 33" stroke="#F472B6" stroke-width="4"/><circle cx="40" cy="33" r="4" fill="#060D17"/><path d="M176 33 l14 -6 m-14 6 l14 6" stroke="#9FB0C6" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="product-body">
+          <h3>Jigs</h3>
+          <p>Para jigging vertical en las corrientes del Estrecho.</p>
+          <div class="tags"><span class="tag">Jigging</span><span class="tag c">Profundidad</span></div>
+        </div>
+      </article>
+      <article class="product reveal d2">
+        <div class="ph" style="background-image:url(img/vinilo.jpg),linear-gradient(135deg,#102422,#0b1a12)">
+          <div class="lure"><svg viewBox="0 0 200 70" fill="none"><path d="M20 35 C 40 18, 110 20, 140 30 C 150 33, 160 22, 182 18 C 172 30, 172 40, 182 52 C 160 48, 150 37, 140 40 C 110 50, 40 52, 20 35Z" fill="#00C2FF"/><circle cx="40" cy="32" r="4" fill="#060D17"/></svg></div>
+        </div>
+        <div class="product-body">
+          <h3>Vinilos</h3>
+          <p>Paddle tails y soft baits para spinning desde barco.</p>
+          <div class="tags"><span class="tag">Soft baits</span><span class="tag c">Inshore</span></div>
+        </div>
+      </article>
+      <article class="product reveal d3">
+        <div class="ph" style="background-image:url(img/canas.jpg),linear-gradient(135deg,#1b2416,#0b1a12)">
+          <div class="lure"><svg viewBox="0 0 200 70" fill="none"><path d="M12 60 L 188 12" stroke="#E9F2DA" stroke-width="4" stroke-linecap="round"/><path d="M12 60 L 46 51" stroke="#A3E635" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="53" r="9" fill="#9FB0C6"/><circle cx="100" cy="36" r="3" stroke="#9FB0C6" stroke-width="2"/><circle cx="140" cy="25" r="2.5" stroke="#9FB0C6" stroke-width="2"/></svg></div>
+        </div>
+        <div class="product-body">
+          <h3>Cañas y accesorios</h3>
+          <p>El equipo completo de JYG para salir a pescar.</p>
+          <div class="tags"><span class="tag">Cañas</span><span class="tag c">Accesorios</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="jyg-cta reveal">
+      <p>Descubre el equipo <span>JYG Pro Fishing Europe</span></p>
+      <a href="https://www.instagram.com/jygprofishing_europe/" target="_blank" rel="noopener" class="btn btn-lime"><i data-lucide="arrow-up-right"></i>Ver JYG Europe</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPTURAS ============ -->
+<section id="capturas">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i data-lucide="camera" style="width:16px;height:16px"></i>Galería</span>
+    <h2 class="sec-title reveal">Grandes capturas</h2>
+    <p class="sec-lead reveal">Del Estrecho de Gibraltar a los ríos de Estados Unidos. Algunas de las piezas que han pasado por sus manos y han vuelto al agua.</p>
+
+    <!-- FOTOS: img/denton.jpg, img/mero.jpg, img/cabracho.jpg, img/dorado.jpg, img/pargo.jpg, img/arapaima.jpg -->
+    <div class="bento">
+      <div class="cap big ph reveal" style="background-image:url(img/denton.jpg),linear-gradient(160deg,#1d4a6e,#0a1f33)">
+        <div class="fish"><i data-lucide="fish"></i></div>
+        <div class="cap-info"><div><h3>Dentón</h3><span>Estrecho de Gibraltar</span></div><span class="tag">Swimbait</span></div>
+      </div>
+      <div class="cap ph reveal d1" style="background-image:url(img/mero.jpg),linear-gradient(160deg,#1b5a63,#0a1f33)">
+        <div class="fish"><i data-lucide="fish"></i></div>
+        <div class="cap-info"><div><h3>Mero</h3><span>Estrecho</span></div><span class="tag c">Jigging</span></div>
+      </div>
+      <div class="cap ph reveal d2" style="background-image:url(img/cabracho.jpg),linear-gradient(160deg,#6b2a12,#1a1210)">
+        <div class="fish"><i data-lucide="fish"></i></div>
+        <div class="cap-info"><div><h3>Cabracho</h3><span>Estrecho</span></div><span class="tag c">Jigging</span></div>
+      </div>
+      <div class="cap wide ph reveal" style="background-image:url(img/dorado.jpg),linear-gradient(160deg,#33561c,#0a1f33)">
+        <div class="fish"><i data-lucide="fish"></i></div>
+        <div class="cap-info"><div><h3>Dorado</h3><span>Alta mar</span></div><span class="tag">Spinning</span></div>
+      </div>
+      <div class="cap wide ph reveal d1" style="background-image:url(img/pargo.jpg),linear-gradient(160deg,#6e2b3a,#1a1018)">
+        <div class="fish"><i data-lucide="fish"></i></div>
+        <div class="cap-info"><div><h3>Pargo</h3><span>Estrecho</span></div><span class="tag c">Vinilo</span></div>
+      </div>
+      <div class="cap wide ph reveal d2" style="background-image:url(img/arapaima.jpg),linear-gradient(160deg,#4d3a18,#14110a)">
+        <div class="fish"><i data-lucide="fish"></i></div>
+        <div class="cap-info"><div><h3>Arapaima</h3><span>Estados Unidos</span></div><span class="tag">Un sueño</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ YOUTUBE ============ -->
+<section id="youtube" style="background:linear-gradient(180deg,transparent,#08111D 30%,#08111D 70%,transparent)">
+  <div class="wrap">
+    <span class="eyebrow reveal"><i data-lucide="clapperboard" style="width:16px;height:16px"></i>Contenido</span>
+    <h2 class="sec-title reveal">YouTube y comunidad</h2>
+    <p class="sec-lead reveal">Jornadas de jigging, montajes de señuelos, viajes y todo lo que pasa en el Estrecho, contado desde el barco.</p>
+
+    <div class="yt-grid">
+      <!-- VÍDEO: escribe el ID de un vídeo de YouTube en data-video (lo que va después de watch?v=) para que se reproduzca aquí. Portada opcional: img/video.jpg -->
+      <div class="video reveal" id="video" data-video="" role="button" tabindex="0" aria-label="Reproducir vídeo destacado">
+        <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="video-cap"><h3>Jigging en el Estrecho</h3><span>Vídeo destacado · @paquitopesca</span></div>
+      </div>
+      <div class="side">
+        <a class="social s-yt reveal d1" href="https://www.youtube.com/@paquitopesca" target="_blank" rel="noopener">
+          <div class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg></div>
+          <div><b>YouTube</b><span>@paquitopesca</span></div><i data-lucide="arrow-up-right" class="arr"></i>
+        </a>
+        <a class="social s-ig reveal d1" href="https://www.instagram.com/paquito_pesca/" target="_blank" rel="noopener">
+          <div class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></div>
+          <div><b>Instagram</b><span>@paquito_pesca</span></div><i data-lucide="arrow-up-right" class="arr"></i>
+        </a>
+        <a class="social s-th reveal d2" href="https://www.threads.net/@paquito_pesca" target="_blank" rel="noopener">
+          <div class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 8.5C16.6 5.6 14.6 4 12 4 7.6 4 5 7.4 5 12s2.6 8 7 8c3.4 0 6-2 6-5 0-2.6-2.1-4-5-4-2.4 0-4 1.1-4 2.8 0 1.5 1.3 2.4 2.8 2.4 2.6 0 3.7-2 3.7-5.2"/></svg></div>
+          <div><b>Threads</b><span>@paquito_pesca</span></div><i data-lucide="arrow-up-right" class="arr"></i>
+        </a>
+        <a class="social s-fb reveal d2" href="#" target="_blank" rel="noopener">
+          <div class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1h2.4V2.1L14 2c-3.6 0-4.4 2.7-4.4 4.4v2.1H7.5v3.8h2.1V22H14v-9.7h3l.4-3.8z"/></svg></div>
+          <div><b>Facebook</b><span>Paquito Pesca</span></div><i data-lucide="arrow-up-right" class="arr"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="press reveal">
+      <div class="ic"><i data-lucide="newspaper"></i></div>
+      <div><b>Portada en Strait Magazine</b><p>Protagonista de la revista del Estrecho, que recoge su trayectoria y su forma de entender la pesca en estas aguas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto">
+  <div class="wrap contact">
+    <div class="reveal">
+      <span class="eyebrow lime"><i data-lucide="send" style="width:16px;height:16px"></i>Hablemos</span>
+      <h2 class="sec-title">Colaboraciones y contacto</h2>
+      <p class="sec-lead">Patrocinios, marcas, eventos, ferias o salidas de pesca. Cuéntame tu idea y te respondo lo antes posible.</p>
+      <div class="contact-list">
+        <div class="c-item"><div class="ic"><i data-lucide="map-pin"></i></div>Algeciras · Estrecho de Gibraltar</div>
+        <div class="c-item"><div class="ic"><i data-lucide="handshake"></i></div>Marcas, patrocinios y embajadas</div>
+        <div class="c-item"><div class="ic"><i data-lucide="calendar-check"></i></div>Eventos, ferias y presentaciones</div>
+      </div>
+    </div>
+    <form id="form" class="reveal d1" novalidate>
+      <div class="row">
+        <div><label for="nombre">Nombre</label><input id="nombre" required placeholder="Tu nombre"></div>
+        <div><label for="empresa">Empresa o marca</label><input id="empresa" placeholder="Opcional"></div>
+      </div>
+      <div><label for="tipo">Motivo</label>
+        <select id="tipo">
+          <option>Patrocinio o colaboración con marca</option>
+          <option>Evento o feria</option>
+          <option>Contenido para redes o YouTube</option>
+          <option>Otra consulta</option>
+        </select>
+      </div>
+      <div><label for="mensaje">Mensaje</label><textarea id="mensaje" required placeholder="Cuéntame qué tienes en mente..."></textarea></div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-lime"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>Enviar por WhatsApp</button>
+        <button type="button" class="btn btn-ghost" id="mailBtn"><i data-lucide="mail"></i>Enviar por email</button>
+      </div>
+      <p class="form-note">Al enviar se abre WhatsApp o tu correo con el mensaje ya escrito.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Francisco Javier Martínez · Paquito Pesca. Todos los derechos reservados.</span>
+    <span>Pesca responsable · Estrecho de Gibraltar</span>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+</a>
+
+<script>
+  /* ====== DATOS DE CONTACTO: rellena antes de publicar ====== */
+  const WHATSAPP = "34XXXXXXXXX";          // número con prefijo 34, sin espacios
+  const EMAIL    = "correo@ejemplo.com";   // email de contacto
+
+  try { lucide.createIcons(); } catch(e) {}
+
+  // Nav al hacer scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Menú móvil
+  const burger = document.getElementById('burger'), menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // Animaciones al aparecer
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Vídeo destacado
+  const video = document.getElementById('video');
+  const playVideo = () => {
+    const id = video.dataset.video;
+    if (!id) { window.open('https://www.youtube.com/@paquitopesca','_blank'); return; }
+    video.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vídeo de Paquito Pesca"></iframe>`);
+  };
+  video.addEventListener('click', playVideo);
+  video.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playVideo(); } });
+
+  // Formulario
+  const texto = () => {
+    const v = id => document.getElementById(id).value.trim();
+    return `Hola Paquito, soy ${v('nombre')}${v('empresa') ? ' (' + v('empresa') + ')' : ''}.\nMotivo: ${v('tipo')}\n\n${v('mensaje')}`;
+  };
+  const valido = () => {
+    const ok = document.getElementById('nombre').value.trim() && document.getElementById('mensaje').value.trim();
+    if (!ok) alert('Escribe tu nombre y el mensaje, por favor.');
+    return ok;
+  };
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault(); if (!valido()) return;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto())}`, '_blank');
+  });
+  document.getElementById('mailBtn').addEventListener('click', () => {
+    if (!valido()) return;
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Colaboración · Paquito Pesca')}&body=${encodeURIComponent(texto())}`;
+  });
+  document.getElementById('waFloat').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola Paquito, te escribo desde tu web.')}`;
+</script>
+</body>
+</html>
